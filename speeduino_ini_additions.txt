@@ -1,0 +1,51 @@
+; ==============================================================================
+; SPEEDUINO.INI ADDITIONS FOR PORSCHE 944 DECODER
+; ==============================================================================
+; These are NOT a standalone file — they are SNIPPETS to be added into the
+; existing speeduino.ini file in the correct locations.
+; Each section below tells you WHERE in speeduino.ini to add the line.
+; ==============================================================================
+
+
+; ------------------------------------------------------------------------------
+; STEP 1 — Add to the trigger #define list
+; Find this block in speeduino.ini (around line 40-60):
+;
+;     #define trigger_Audi135             = 7
+;     #define trigger_HondaD17            = 8
+;     ... (many more) ...
+;     #define trigger_FORD_TFI            = 28
+;
+; ADD THIS LINE directly after the last entry:
+; ------------------------------------------------------------------------------
+
+    #define trigger_Porsche944          = 29
+
+
+; ------------------------------------------------------------------------------
+; STEP 2 — Add to the TrigPattern dropdown list
+; Find this line in speeduino.ini (it starts with "triggerPattern = bits"):
+;
+;     triggerPattern = bits, U08, [trigger section], "Missing Tooth",
+;                      "Basic Distributor", "Dual Wheel", "GM 7X",
+;                      "4G63", "GM 24X", "Jeep 2000", "Audi 135",
+;                      "Honda D17", ... "Ford TFI"
+;
+; ADD "Porsche 944" at the END of that list, inside the quotes
+; The position in the list must match the number defined in STEP 1
+; (position 29, zero-indexed)
+; ------------------------------------------------------------------------------
+
+    "Porsche 944"
+
+
+; ------------------------------------------------------------------------------
+; STEP 3 — Add help text for TunerStudio tooltip
+; Find the triggerPattern help text block and add:
+; ------------------------------------------------------------------------------
+
+    triggerPattern = "Trigger pattern used by the engine.
+                      ...
+                      Porsche 944: 130-tooth crank wheel with single
+                      reference pulse VR sensor. All model years 1983-1991.
+                      Verify reference pulse angle with timing light before use."
